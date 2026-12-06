@@ -7,6 +7,7 @@
 #include <list>
 #include <memory>
 #include <string>
+#include <functional>
 #include "Template/Collection.h"
 
 class Session;
@@ -15,7 +16,8 @@ class Ticket;
 class Stl_Analyzer {
 private:
     static std::list<std::string> action_history;
-    static std::multimap<std::string, std::shared_ptr<Ticket>> ticket_catalog;
+    // Используем std::less<> (прозрачный компаратор)
+    static std::multimap<std::string, std::shared_ptr<Ticket>, std::less<>> ticket_catalog;
 
 public:
     // --- Работа с std::list ---
@@ -36,28 +38,12 @@ public:
     static void analyze_tickets(const std::vector<std::shared_ptr<Ticket>>& tickets);
     static void demo_deque();
 
-    // ==========================================
-    // НОВЫЕ МЕТОДЫ ДЛЯ ВЫПОЛНЕНИЯ ВСЕХ ТРЕБОВАНИЙ ТЗ
-    // ==========================================
-    
-    // 1. Добавление и удаление (vector)
+    // --- Дополнительные требования ---
     static void demo_add_remove(std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 2. Поиск по нескольким критериям (find_if)
     static void demo_search_multiple_criteria(const std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 3. Сортировка (sort) по разным критериям
     static void demo_sorting(const std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 4. Мин и Макс (min_element, max_element)
     static void demo_min_max(const std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 5. Подсчет по условию (count_if)
     static void demo_count_if(const std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 6. Группировка (map)
     static void demo_grouping(const std::vector<std::shared_ptr<Ticket>>& tickets);
-
-    // 7. Статистика (accumulate)
     static void demo_statistics(const std::vector<std::shared_ptr<Ticket>>& tickets);
 };

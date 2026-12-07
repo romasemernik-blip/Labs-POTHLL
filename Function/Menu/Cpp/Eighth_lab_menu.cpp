@@ -30,8 +30,7 @@ void menu_eighth_lab(const Ticket_system& system, const Collection<shared_ptr<Se
 
         int choice = read_int("Choice: ");
         if (choice == 0) return;
-
-        // Копируем билеты из Ticket_system в vector (Range-based for)
+        
         vector<shared_ptr<Ticket>> all_tickets;
         for (const auto& ticket : system.get_reservation()) {
             all_tickets.emplace_back(ticket);

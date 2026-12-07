@@ -13,13 +13,10 @@
 
 using namespace std;
 
-// Инициализация статических контейнеров
 list<string> Stl_Analyzer::action_history;
 multimap<string, shared_ptr<Ticket>, less<>> Stl_Analyzer::ticket_catalog;
 
-// ==========================================
-// РАБОТА С std::list (История действий)
-// ==========================================
+
 void Stl_Analyzer::add_action_to_history(const string& action) {
     action_history.emplace_back(action);
     if (action_history.size() > 10) action_history.pop_front();
@@ -35,9 +32,7 @@ void Stl_Analyzer::clear_history() {
     cout << "[OK] History cleared.\n";
 }
 
-// ==========================================
-// РАБОТА С std::multimap (Каталог по фильмам)
-// ==========================================
+
 void Stl_Analyzer::build_ticket_catalog(const vector<shared_ptr<Ticket>>& tickets) {
     ticket_catalog.clear();
     for_each(tickets.begin(), tickets.end(), [](const shared_ptr<Ticket>& t) {
@@ -52,7 +47,6 @@ void Stl_Analyzer::print_catalog() {
     cout << "\n--- Ticket Catalog (std::multimap) ---\n";
     string current_film = "";
     
-    // Структурное связывание (C++17)
     for (const auto& [film, ticket] : ticket_catalog) {
         if (film != current_film) {
             current_film = film;
@@ -63,9 +57,7 @@ void Stl_Analyzer::print_catalog() {
     }
 }
 
-// ==========================================
-// РАБОТА С std::map (Группировка)
-// ==========================================
+
 void Stl_Analyzer::group_sessions_by_film(const Collection<shared_ptr<Session>>& sessions) {
     map<string, int, less<>> film_counts;
     
@@ -79,9 +71,7 @@ void Stl_Analyzer::group_sessions_by_film(const Collection<shared_ptr<Session>>&
     }
 }
 
-// ==========================================
-// РАБОТА С std::set (Уникальные элементы)
-// ==========================================
+
 void Stl_Analyzer::print_unique_films(const Collection<shared_ptr<Session>>& sessions) {
     set<string, less<>> unique_films;
     
@@ -93,9 +83,7 @@ void Stl_Analyzer::print_unique_films(const Collection<shared_ptr<Session>>& ses
     for (const auto& film : unique_films) cout << "- " << film << "\n";
 }
 
-// ==========================================
-// РАБОТА С std::unordered_map (Статистика)
-// ==========================================
+
 void Stl_Analyzer::count_tickets_by_type(const vector<shared_ptr<Ticket>>& tickets) {
     unordered_map<string, int> type_counts;
     
@@ -109,9 +97,7 @@ void Stl_Analyzer::count_tickets_by_type(const vector<shared_ptr<Ticket>>& ticke
     }
 }
 
-// ==========================================
-// 6. АЛГОРИТМЫ STL (sort, max_element, count_if)
-// ==========================================
+
 void Stl_Analyzer::analyze_tickets(const vector<shared_ptr<Ticket>>& tickets) {
     if (tickets.empty()) return;
 
@@ -135,9 +121,7 @@ void Stl_Analyzer::analyze_tickets(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "Tickets with price > 20: " << expensive_count << "\n";
 }
 
-// ==========================================
-// РАБОТА С std::deque (Двусторонняя очередь)
-// ==========================================
+
 void Stl_Analyzer::demo_deque() {
     deque<string> history;
     history.emplace_back("Action 1: Created Hall");
@@ -148,9 +132,7 @@ void Stl_Analyzer::demo_deque() {
     for (const auto& action : history) cout << action << "\n";
 }
 
-// ==========================================
-// 1. ДОБАВЛЕНИЕ И УДАЛЕНИЕ
-// ==========================================
+
 void Stl_Analyzer::demo_add_remove(vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Add & Remove (std::vector) ---\n";
     if (tickets.empty()) return;
@@ -166,9 +148,7 @@ void Stl_Analyzer::demo_add_remove(vector<shared_ptr<Ticket>>& tickets) {
     cout << "Removed " << removed_count << " cheap tickets. New size: " << tickets.size() << "\n";
 }
 
-// ==========================================
-// 2. ПОИСК ПО КРИТЕРИЯМ
-// ==========================================
+
 void Stl_Analyzer::demo_search_multiple_criteria(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Search multiple criteria (std::find_if) ---\n";
     auto it = find_if(tickets.begin(), tickets.end(), 
@@ -182,9 +162,7 @@ void Stl_Analyzer::demo_search_multiple_criteria(const vector<shared_ptr<Ticket>
     } else cout << "Not found.\n";
 }
 
-// ==========================================
-// 3. СОРТИРОВКА
-// ==========================================
+
 void Stl_Analyzer::demo_sorting(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Sorting (std::sort) ---\n";
     if (tickets.empty()) return;
@@ -199,9 +177,7 @@ void Stl_Analyzer::demo_sorting(const vector<shared_ptr<Ticket>>& tickets) {
     for (const auto& t : sorted) cout << "[" << t->type_name() << "] $" << t->get_price() << "\n";
 }
 
-// ==========================================
-// 4. МИНИМУМ И МАКСИМУМ
-// ==========================================
+
 void Stl_Analyzer::demo_min_max(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Min & Max (min_element, max_element) ---\n";
     if (tickets.empty()) return;
@@ -215,9 +191,7 @@ void Stl_Analyzer::demo_min_max(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "Most expensive: " << (*max_it)->get_price() << "$\n";
 }
 
-// ==========================================
-// 5. ПОДСЧЕТ ПО УСЛОВИЮ
-// ==========================================
+
 void Stl_Analyzer::demo_count_if(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Count If (std::count_if) ---\n";
     int even_places = count_if(tickets.begin(), tickets.end(), 
@@ -229,9 +203,7 @@ void Stl_Analyzer::demo_count_if(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "Cheap tickets (< $15): " << cheap << "\n";
 }
 
-// ==========================================
-// 6. ГРУППИРОВКА
-// ==========================================
+
 void Stl_Analyzer::demo_grouping(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Grouping by film (std::map) ---\n";
     map<string, int, less<>> groups;
@@ -245,9 +217,7 @@ void Stl_Analyzer::demo_grouping(const vector<shared_ptr<Ticket>>& tickets) {
     }
 }
 
-// ==========================================
-// 7. СТАТИСТИКА
-// ==========================================
+
 void Stl_Analyzer::demo_statistics(const vector<shared_ptr<Ticket>>& tickets) {
     cout << "\n--- Statistics (std::accumulate) ---\n";
     if (tickets.empty()) return;

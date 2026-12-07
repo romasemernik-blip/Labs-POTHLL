@@ -3,16 +3,16 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <functional>
 
-class Session; 
+class Session;
 
 class Hall {
  private:
   int num;
   int num_seat;
   std::string name;
-  
-  std::map<std::string, std::shared_ptr<Session>> schedule;
+  std::map<std::string, std::shared_ptr<Session>, std::less<>> schedule;
 
  public:
   Hall(int num, int num_seat, const std::string& name);

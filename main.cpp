@@ -24,12 +24,12 @@
 #include "Function/Menu/Header/Fifth_lab_menu.h"
 #include "Function/Menu/Header/Sixth_lab_menu.h"
 #include "Function/Menu/Header/Seventh_lab_menu.h"
-#include "Function/Menu/Header/Eighth_lab_menu.h" 
+#include "Function/Menu/Header/Eighth_lab_menu.h"
 
 #include "Template/Collection.h"
 #include <Define_const.h>
 #include "Exception/Header/All_exceptions.h"
-#include "Class/File/Header/File_manager.h"
+#include "Class/File/Header/File_manager.h" 
 
 using namespace std;
 
@@ -39,7 +39,6 @@ int main() {
   Collection<shared_ptr<Ticket>> tickets;
   Ticket_system system;
 
-  // Логирование запуска
   File_Manager::log_action("PROGRAM STARTED");
 
   try {
@@ -61,6 +60,10 @@ int main() {
     auto session3 = make_shared<Session>("Stranger Things", time2, date2, hall2);
     
     sessions.add(session1); sessions.add(session2); sessions.add(session3);
+
+    hall5->add_session_to_schedule("13:30", session1);
+    hall2->add_session_to_schedule("18:20", session2);
+    hall2->add_session_to_schedule("18:20", session3);
 
     auto ticket1 = make_shared<Standard_ticket>(2, 7, 12.3f, session1);
     auto ticket2 = make_shared<Vip_ticket>(3, 4, 10.3f, session2, true, true);
@@ -94,7 +97,7 @@ int main() {
       cout << "7. For fifth lab (Templates)\n";
       cout << "8. For sixth lab (Exceptions)\n";
       cout << "9. For seventh lab (File I/O)\n";
-      cout << "10. For eighth lab (STL)\n"; // <-- 2. ДОБАВИТЬ ЭТУ СТРОКУ
+      cout << "10. For eighth lab (STL)\n";
       cout << "67. Exit\n";
 
       int choice = read_int("Choice: ");
@@ -109,7 +112,7 @@ int main() {
           case 7: menu_fifth_lab(tickets, sessions); break;
           case 8: menu_sixth_lab(system, sessions, tickets, halls); break;
           case 9: menu_seventh_lab(system, halls, sessions); break;
-          case 10: menu_eighth_lab(system, sessions); break; // <-- 3. ДОБАВИТЬ ВЫЗОВ
+          case 10: menu_eighth_lab(system, sessions); break;
           case EXIT_NUMBER: 
               File_Manager::log_action("PROGRAM EXITED NORMALLY");
               return 0;

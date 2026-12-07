@@ -6,8 +6,6 @@
 
 using namespace std;
 
-Ticket_system::Ticket_system() {}
-
 static string make_key(const string& film, int row, int place) {
     return film + "_" + to_string(row) + "_" + to_string(place);
 }
@@ -25,7 +23,7 @@ bool Ticket_system::in_shared_ticket(const shared_ptr<Ticket>& t) {
     s->sell_seat();
     try {
         reservation.add(t);
-        ticket_index.emplace(key, t); 
+        ticket_index.try_emplace(key, t); 
         add_to_history("Sold ticket for " + s->get_film());
     } catch (...) {
         s->return_seat();
@@ -56,7 +54,7 @@ bool Ticket_system::in_unique_ticket(unique_ptr<Ticket> t) {
 }
 
 Ticket_system& Ticket_system::operator-=(const Ticket& t) {
-    if (int i = reservation.find_if([&](auto& p){ return *p == t; }); i != -1) {
+    if (int i = reservation.find_if([&t](const auto& p){ return *p == t; }); i != -1) {
         auto ticket = reservation.get(i);
         string key = make_key(ticket->get_session()->get_film(), ticket->get_row(), ticket->get_place());
         
@@ -66,28 +64,28 @@ Ticket_system& Ticket_system::operator-=(const Ticket& t) {
         add_to_history("Removed ticket");
         return *this;
     }
-    
     throw Object_Not_Found_Exception("Ticket not found");
+}
+
+Ticket_system& Ticket_system::operator-=(const shared_ptr<Ticket>& t) {
+    if (!t) throw Invalid_Data_Exception("Ticket is null");
+    *this -= *t;
+    return *this;
 }
 
 void Ticket_system::add_to_history(const string& action) {
     action_history.push_back(action);
-    if (action_history.size() > 20) {
-        action_history.pop_front(); 
-    }
+    if (action_history.size() > 20) action_history.pop_front();
 }
 
 void Ticket_system::print_history() const {
     cout << "\n--- Action History ---\n";
-    for (const auto& act : action_history) {
-        cout << "- " << act << "\n";
-    }
+    for (const auto& act : action_history) cout << "- " << act << "\n";
 }
 
 shared_ptr<Ticket> Ticket_system::find_ticket(const string& film, int row, int place) const {
     string key = make_key(film, row, place);
-    auto it = ticket_index.find(key);
-    if (it != ticket_index.end()) {
+    if (auto it = ticket_index.find(key); it != ticket_index.end()) {
         return it->second;
     }
     return nullptr;
@@ -105,3 +103,6 @@ void Ticket_system::out_t_s() const {
     for (const auto& t : reservation) t->out_t();
     for (const auto& t : particle) t->out_t();
 }
+
+size_t Ticket_system::shared_count() const { return reservation.size(); }
+size_t Ticket_system::unique_count() const { return particle.size(); }

@@ -1,5 +1,5 @@
 #include "Class/Header/Hall.h"
-#include "Class/Header/Session.h" 
+#include "Class/Header/Session.h"
 #include "Exception/Header/All_exceptions.h"
 
 using namespace std;
@@ -20,8 +20,8 @@ void Hall::print_schedule() const {
         cout << "  No sessions scheduled.\n";
         return;
     }
-    for (const auto& pair : schedule) {
-        cout << "  [" << pair.first << "] -> Session ID: " << pair.second.get() << "\n";
+    for (const auto& [time, session] : schedule) {
+        cout << "  [" << time << "] -> Session ID: " << session.get() << "\n";
     }
 }
 
@@ -57,24 +57,17 @@ int Hall::get_num_seat() const { return num_seat; }
 string Hall::get_name() const { return name; }
 
 ostream& operator<<(ostream& os, const Hall& h) {
-  os << "Hall:\n"
-     << "Number of Hall: " << h.num << "\n"
-     << "Number of seats: " << h.num_seat << "\n"
-     << "Name of Hall: " << h.name << "\n";
+  os << "Hall:\nNumber of Hall: " << h.num << "\nNumber of seats: " << h.num_seat << "\nName of Hall: " << h.name << "\n";
   return os;
 }
 
 istream& operator>>(istream& is, Hall& h) {
-  cout << "Number of Hall: ";
-  is >> h.num;
-  cout << "Number of seats: ";
-  is >> h.num_seat;
-  cout << "Name of Hall: ";
-  is >> h.name;
+  cout << "Number of Hall: ";  is >> h.num;
+  cout << "Number of seats: "; is >> h.num_seat;
+  cout << "Name of Hall: ";    is >> h.name;
 
   if (is.fail()) throw Invalid_Data_Exception("Invalid input format for Hall");
   if (h.num < 0 || h.num_seat < 1 || h.name.empty()) 
       throw Invalid_Data_Exception("Invalid Hall data entered");
-      
   return is;
 }

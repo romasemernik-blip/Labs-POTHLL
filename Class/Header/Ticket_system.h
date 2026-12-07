@@ -1,40 +1,40 @@
 #pragma once
-#include <memory>      
+#include <memory>
 #include <vector>
+#include <list>
+#include <unordered_map>
 #include <iostream>
-#include "Template/Collection.h" 
+#include <string>
+#include "Template/Collection.h"
 #include "Class/Header/Ticket.h"
 
-class Ticket;
 class Session;
 
 class Ticket_system {
- private:
-  Collection<std::shared_ptr<Ticket>> reservation;
-  Collection<std::unique_ptr<Ticket>> particle; 
+private:
+    Collection<std::shared_ptr<Ticket>> reservation;
+    Collection<std::unique_ptr<Ticket>> particle;
 
- public:
-  bool in_shared_ticket(const std::shared_ptr<Ticket>& ticket_sh);
-  bool in_unique_ticket(std::unique_ptr<Ticket> ticket_un);
+    std::list<std::string> action_history;
 
-  void out_shared_ticket() const;
-  void out_unique_ticket() const;
-  void out_t_s() const;
+    std::unordered_map<std::string, std::shared_ptr<Ticket>> ticket_index;
 
-  std::size_t shared_count() const;
-  std::size_t unique_count() const;
+public:
+    Ticket_system();
+    
+    bool in_shared_ticket(const std::shared_ptr<Ticket>& t);
+    bool in_unique_ticket(std::unique_ptr<Ticket> t);
+    Ticket_system& operator-=(const Ticket& t);
+    Ticket_system& operator-=(const std::shared_ptr<Ticket>& t);
+    
+    void add_to_history(const std::string& action);
+    void print_history() const;
+    
+    std::shared_ptr<Ticket> find_ticket(const std::string& film, int row, int place) const;
 
-  friend std::ostream& operator<<(std::ostream& os, const Ticket_system& ts);
-
-  Ticket_system& operator+=(const std::shared_ptr<Ticket>& ticket_sh);
-  Ticket_system& operator+=(std::unique_ptr<Ticket> ticket_un);
-
-  const Collection<std::shared_ptr<Ticket>>& get_reservation() const; 
-  const Collection<std::unique_ptr<Ticket>>& get_particle() const; 
-
-  Ticket_system& operator-=(const Ticket& ticket);
-  Ticket_system& operator-=(const std::shared_ptr<Ticket>& ticket_sh);
-  
-  bool contains(const Ticket& ticket) const;
-  void clear_all();
+    const Collection<std::shared_ptr<Ticket>>& get_reservation() const { return reservation; }
+    const Collection<std::unique_ptr<Ticket>>& get_particle() const { return particle; }
+    void clear_all();
+    
+    void out_t_s() const;
 };

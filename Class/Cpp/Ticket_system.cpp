@@ -37,8 +37,8 @@ bool Ticket_system::in_unique_ticket(unique_ptr<Ticket> t) {
     auto s = t->get_session();
     if (!s) throw Relation_Exception("Ticket has no session");
 
-    string key = make_key(s->get_film(), t->get_row(), t->get_place());
-    if (ticket_index.find(key) != ticket_index.end()) {
+       if (string key = make_key(s->get_film(), t->get_row(), t->get_place()); 
+        ticket_index.find(key) != ticket_index.end()) {
         throw Duplicate_Id_Exception("Seat is already sold");
     }
 

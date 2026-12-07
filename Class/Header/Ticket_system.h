@@ -36,4 +36,9 @@ public:
     void out_t_s() const;
     size_t shared_count() const;
     size_t unique_count() const;
+
+    Ticket_system& operator+=(const std::shared_ptr<Ticket>& ticket_sh);
+    Ticket_system& operator+=(std::unique_ptr<Ticket> ticket_un);
+
+    friend std::ostream& operator<<(std::ostream& os, const Ticket_system& ts);
 };

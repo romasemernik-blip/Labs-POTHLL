@@ -106,3 +106,20 @@ void Ticket_system::out_t_s() const {
 
 size_t Ticket_system::shared_count() const { return reservation.size(); }
 size_t Ticket_system::unique_count() const { return particle.size(); }
+
+Ticket_system& Ticket_system::operator+=(const shared_ptr<Ticket>& ticket_sh) {
+    in_shared_ticket(ticket_sh);
+    return *this;
+}
+
+Ticket_system& Ticket_system::operator+=(unique_ptr<Ticket> ticket_un) {
+    in_unique_ticket(std::move(ticket_un));
+    return *this;
+}
+
+ostream& operator<<(ostream& os, const Ticket_system& ts) {
+    os << "Ticket System Database\n";
+    for (const auto& t : ts.reservation) os << *t;
+    for (const auto& t : ts.particle)    os << *t;
+    return os;
+}

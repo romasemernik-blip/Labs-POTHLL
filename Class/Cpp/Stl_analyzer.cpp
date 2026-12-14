@@ -59,16 +59,21 @@ void Stl_Analyzer::print_catalog() {
 
 
 void Stl_Analyzer::group_sessions_by_film(const Collection<shared_ptr<Session>>& sessions) {
-    map<string, int, less<>> film_counts;
+    map<string, vector<shared_ptr<Session>>, less<>> grouped_sessions;
     
-    for_each(sessions.begin(), sessions.end(), [&film_counts](const shared_ptr<Session>& s) {
-        film_counts[s->get_film()]++;
+    for_each(sessions.begin(), sessions.end(), [&grouped_sessions](const shared_ptr<Session>& s) {
+        grouped_sessions[s->get_film()].push_back(s);
     });
 
-    cout << "\n--- Sessions grouped by film (std::map) ---\n";
-    for (const auto& [film, count] : film_counts) {
-        cout << "Film: " << film << " | Sessions: " << count << "\n";
+    cout << "\n--- Sessions grouped by film (std::map with vector) ---\n";
+    for (const auto& [film, session_list] : grouped_sessions) {
+        cout << "Film: " << film << " | Sessions: " << session_list.size() << "\n";
+        for (const auto session: session_list)
+        {
+            session->out_s();
+        }
     }
+
 }
 
 
